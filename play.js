@@ -112,6 +112,14 @@ function move(id, x, y, scale = 1, angle = 0) {
   el(id).setAttribute('transform', `translate(${x} ${y}) scale(${scale}) rotate(${angle})`)
 }
 
+// Sleeve sprites run down the local Y axis, with joints 100 units apart.
+function sleeve(id, fromX, fromY, toX, toY) {
+  const dx = toX - fromX
+  const dy = toY - fromY
+  const angle = Math.atan2(-dx, dy) * 180 / Math.PI
+  el(id).setAttribute('transform', `translate(${fromX} ${fromY}) rotate(${angle}) scale(1 ${Math.hypot(dx, dy) / 100})`)
+}
+
 // Two equal arm segments meet at the elbow, with the hand anchored to the grip.
 function arm(id, shoulder, x, y) {
   const dx = x - shoulder
@@ -119,6 +127,11 @@ function arm(id, shoulder, x, y) {
   const bend = Math.sqrt(Math.max(0, 103 ** 2 - distance ** 2 / 4)) / distance * (shoulder > 0 ? 1 : limit(dx / 90, 1))
   const ex = shoulder + dx / 2 - y * bend
   const ey = y / 2 + dx * bend
+  if (id.startsWith('cpu')) {
+    sleeve(id + 'Upper', shoulder, 0, ex, ey)
+    sleeve(id + 'Lower', ex, ey, x, y)
+    return
+  }
   el(id).setAttribute('d', `M${shoulder} 0L${ex} ${ey}L${x} ${y}`)
   el(id + 'Sleeve').setAttribute('d', `M${shoulder} 0L${(shoulder + ex) / 2} ${ey / 2}`)
   el(id + 'Band').setAttribute('d', `M${x} ${y}l${(ex - x) * 0.32} ${(ey - y) * 0.32}`)
@@ -149,8 +162,13 @@ function athlete(id, batX, batY, swing, serve, time, reach) {
   const hold = front ? 97 : (720 + game.ball.x * 660 - bodyX)
   const handX = rest + (hold - rest) * serve
   const handY = (25 - swing * 65) * (1 - serve) + (front ? 29 : -9) * serve
-  arm(id + 'Free', -70, handX, handY)
-  move(id + 'Palm', handX, handY, 1, (serve - 1) * 124)
+  if (front) {
+    el('serveHand').setAttribute('opacity', serve)
+    el('balanceHand').setAttribute('opacity', 1 - serve)
+  }
+  const wrist = front ? handX + 15 - 51 * serve : handX
+  arm(id + 'Free', -70, wrist, handY)
+  move(id + 'Palm', handX, handY, 1, front ? 0 : (serve - 1) * 124)
 }
 
 function draw(time) {

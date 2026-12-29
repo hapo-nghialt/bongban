@@ -1,10 +1,10 @@
 # Rally 11
 
-Game bóng bàn arcade một người đấu với máy. Bản đầu dùng JavaScript, SVG và Electron. Hai vận động viên, vợt và sân được vẽ bằng SVG. Quỹ đạo bóng được tính theo ba trục và hiển thị ở góc nhìn cố định sau bàn.
+Game bóng bàn arcade một người đấu với máy. Bản đầu dùng JavaScript, SVG và Electron. Sân và các khớp chuyển động dùng SVG, nhân vật mặc vest được ghép từ các ảnh PNG nền trong suốt. Quỹ đạo bóng được tính theo ba trục và hiển thị ở góc nhìn cố định sau bàn.
 
 ## Chơi thử
 
-Mở `index.html` trong trình duyệt. Giữ các tệp JavaScript và CSS cùng thư mục. Bản này chạy ngoại tuyến, không cần cài thư viện.
+Mở `index.html` trong trình duyệt. Giữ thư mục `assets/` cạnh các tệp HTML, JavaScript và CSS. Bản này chạy ngoại tuyến, không cần cài thư viện.
 
 Để chạy cửa sổ desktop trên Windows hoặc macOS, dùng Node.js 22 LTS trở lên và npm. Lần cài đầu cần mạng để tải Electron.
 
@@ -15,7 +15,7 @@ npm start
 
 ## Cách chơi
 
-Bạn điều khiển vận động viên áo xanh lá số 11 ở gần màn hình. Đối thủ áo xanh dương đứng bên kia bàn. Di chuyển để căn mặt vợt với bóng. Tay cầm vợt tự điều chỉnh theo độ cao của bóng khi đánh trả.
+Bạn điều khiển vận động viên áo xanh lá số 11 ở gần màn hình. Đối thủ mặc vest đen đứng bên kia bàn. Di chuyển để căn mặt vợt với bóng. Tay cầm vợt tự điều chỉnh theo độ cao của bóng khi đánh trả.
 
 | Thao tác | Điều khiển |
 | --- | --- |
@@ -28,6 +28,12 @@ Bạn điều khiển vận động viên áo xanh lá số 11 ở gần màn h�
 | Bắt đầu lại | Nút mũi tên vòng phía trên bên phải |
 
 Chấm vàng trên bảng điểm chỉ bên giao bóng. Máy tự giao khi đến lượt. Mỗi bên giao hai lượt, từ 10–10 đổi giao mỗi điểm. Ai đạt ít nhất 11 điểm và hơn đối thủ hai điểm sẽ thắng.
+
+## Nhân vật vest đen
+
+Mở [trang xem thử](assets/characters/black-suit/preview.html) sau khi tải source. Bạn có thể đổi mắt, miệng và tư thế tay, hoặc nhấn vào từng chi tiết để tải PNG. Bộ ảnh gồm 38 tệp, trong đó có cả các tư thế ghép sẵn và các chi tiết để tự ghép. Ảnh tham khảo chỉ có nửa người nhìn từ phía trước. Phần lưng, chân và các động tác bóng bàn được vẽ bổ sung.
+
+Trong trận đấu, khuôn mặt chính diện xuất hiện trên nhân vật đối thủ và bên cạnh chữ Máy trên bảng điểm. Đầu, thân áo, hai đoạn tay áo, bàn tay, đồng hồ và vợt của đối thủ chuyển động theo khớp. Các góc mặt và biểu cảm khác có trong bộ ảnh để dùng độc lập.
 
 ## Kiểm thử và đóng gói
 

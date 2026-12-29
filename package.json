@@ -17,7 +17,7 @@
   },
   "build": {
     "appId": "game.rallyeleven.desktop",
-    "files": ["main.js", "index.html", "style.css", "match.js", "play.js"],
+    "files": ["main.js", "index.html", "style.css", "match.js", "play.js", "assets/characters/black-suit/*.png"],
     "mac": { "category": "public.app-category.sports-games" }
   }
 }
