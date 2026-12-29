@@ -1,0 +1,23 @@
+{
+  "name": "rally-eleven",
+  "productName": "Rally 11",
+  "description": "Bóng bàn đơn với máy trên Windows và macOS",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist:win": "electron-builder --win portable --x64",
+    "dist:mac": "electron-builder --mac dmg --universal"
+  },
+  "devDependencies": {
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "game.rallyeleven.desktop",
+    "files": ["main.js", "index.html", "style.css", "match.js", "play.js"],
+    "mac": { "category": "public.app-category.sports-games" }
+  }
+}

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Rally 11 · Bóng bàn</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="match.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+  <main id="court" aria-label="Bạn mặc áo số 11, đấu với máy ở phía bên kia bàn">
+    <svg id="arena" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-480 0 2400 900">
+      <defs>
+        <linearGradient id="roof" x2="0" y2="1">
+          <stop stop-color="#050b1c"/><stop offset=".66" stop-color="#132951"/><stop offset="1" stop-color="#254b7a"/>
+        </linearGradient>
+        <radialGradient id="light">
+          <stop stop-color="#b8eeff" stop-opacity=".95"/><stop offset=".16" stop-color="#62bcff" stop-opacity=".57"/>
+          <stop offset=".45" stop-color="#328bff" stop-opacity=".24"/><stop offset="1" stop-color="#2378fc" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="beam" x2="0" y2="1">
+          <stop stop-color="#a9eaff" stop-opacity=".2"/><stop offset="1" stop-color="#78c6ff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="floor" x2="0" y2="1">
+          <stop stop-color="#29568d"/><stop offset=".13" stop-color="#1d3c6e"/><stop offset=".61" stop-color="#102143"/><stop offset="1" stop-color="#060d1e"/>
+        </linearGradient>
+        <radialGradient id="floorShadow">
+          <stop stop-color="#010616" stop-opacity=".96"/><stop offset=".72" stop-color="#010616" stop-opacity=".68"/><stop offset="1" stop-color="#010616" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="seats" width="86" height="32" patternUnits="userSpaceOnUse">
+          <path fill="#142951" d="M0 12h86v4H0zM0 28h86v4H0z"/>
+          <path fill="#386391" d="M2 6h7v5H2zM22 6h7v5h-7zM61 6h7v5h-7zM12 22h7v5h-7zM32 22h7v5h-7zM72 22h7v5h-7z"/>
+          <path fill="#1f4678" d="M12 6h7v5h-7zM42 6h7v5h-7zM72 6h7v5h-7zM2 22h7v5H2zM52 22h7v5h-7z"/>
+        </pattern>
+        <pattern id="led" width="17" height="14" patternUnits="userSpaceOnUse">
+          <rect x="1" y="1" width="14" height="11" fill="#ecfcff" rx="3"/>
+        </pattern>
+        <pattern id="stripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)">
+          <rect width="9" height="22" fill="#4173a9"/>
+        </pattern>
+        <linearGradient id="board" x2="0" y2="1">
+          <stop stop-color="#132854"/><stop offset="1" stop-color="#07132f"/>
+        </linearGradient>
+        <linearGradient id="table" x2="0" y2="1">
+          <stop stop-color="#3ab1eb"/><stop offset=".39" stop-color="#1184d3"/><stop offset="1" stop-color="#0753ad"/>
+        </linearGradient>
+        <linearGradient id="shine">
+          <stop stop-color="#07329e" stop-opacity=".3"/><stop offset=".23" stop-color="#62faff" stop-opacity=".07"/>
+          <stop offset=".5" stop-color="#1b9fff" stop-opacity=".02"/><stop offset=".77" stop-color="#62faff" stop-opacity=".07"/>
+          <stop offset="1" stop-color="#07329e" stop-opacity=".3"/>
+        </linearGradient>
+        <linearGradient id="lip" x2="0" y2="1">
+          <stop stop-color="#1b3660"/><stop offset=".1" stop-color="#102444"/><stop offset="1" stop-color="#040d22"/>
+        </linearGradient>
+        <linearGradient id="netShade" x2="0" y2="1">
+          <stop stop-color="#013271" stop-opacity=".48"/><stop offset="1" stop-color="#033789" stop-opacity="0"/>
+        </linearGradient>
+        <g id="mark" transform="skewX(-24)">
+          <path d="M-22 -13h11v26h-11zM-6 -13H5v26H-6zM10 -13h11v26H10z"/>
+        </g>
+        <g id="bank">
+          <rect x="-7" y="-6" width="185" height="53" rx="5" fill="#193e65"/>
+          <rect width="170" height="42" fill="url(#led)"/>
+          <ellipse cx="85" cy="20" rx="265" ry="124" fill="url(#light)"/>
+        </g>
+        <g id="side">
+          <path d="M-480 59L720 167M-480 145l1200 53M-20 0l740 168M313 0l407 162" stroke="#1d3860" stroke-width="4" fill="none" opacity=".45"/>
+          <path d="M-480 88L720 181V356H-480Z" fill="#08142f"/>
+          <path d="M-480 100L720 188V338H-480Z" fill="url(#seats)" opacity=".58"/>
+          <path d="M-480 168L720 230M-480 244L720 273" stroke="#0b1936" stroke-width="19"/>
+          <path d="M-480 162L720 224M-480 237L720 266" stroke="#3477b2" stroke-width="2"/>
+          <path d="M-80 118l165 8 109 194h-150zM281 154l25 2 54 160h-38zM526 168l17 1 16 138h-22z" fill="#0b1b38"/>
+          <path d="M-480 91L720 182" stroke="#193d74" stroke-width="10"/>
+          <path d="M-480 91L720 182" stroke="#61c3ff" stroke-width="2" stroke-dasharray="176 7"/>
+          <path d="M-480 335L720 275V395H-480Z" fill="url(#board)"/>
+          <path d="M-480 332L720 275" stroke="#4783ba" stroke-width="3"/>
+          <path d="M-180 373L720 331V900H-480V387Z" fill="url(#floor)"/>
+          <path d="M-480 390L720 331" stroke="#081831" stroke-width="10"/>
+          <path d="M85 306v52M358 293v52M576 282v52" stroke="#030d24" stroke-width="4"/>
+          <path d="M-40 322l100 -5v30l-100 6zM380 302l95 -5v27l-95 5z" fill="url(#stripes)" opacity=".7"/>
+          <use xlink:href="#mark" x="218" y="327" fill="#afff4d"/>
+          <path d="M330 354L-480 744M392 350L-480 857M94 366L-480 533M257 357L-480 662M490 346L10 900M560 343L324 900" stroke="#4480ae" stroke-width="2" opacity=".17"/>
+          <path d="M256 358L-480 710M405 352L-480 890" stroke="#71bfff" stroke-width="4" opacity=".26"/>
+          <path d="M166 369L-32 716H303L234 364Z" fill="url(#beam)" opacity=".5"/>
+          <ellipse cx="198" cy="369" rx="276" ry="28" fill="url(#light)" opacity=".32"/>
+          <path d="M139 84L-61 451H533L268 107ZM398 147L327 433H672L469 153Z" fill="url(#beam)"/>
+          <path d="M250 100L344 419H410L259 104ZM157 92L27 417H50L172 94Z" fill="url(#beam)" opacity=".45"/>
+          <use xlink:href="#bank" transform="translate(145 79) rotate(10)"/>
+          <use xlink:href="#bank" transform="translate(386 125) rotate(6) scale(.58)"/>
+          <g fill="#d4f6ff" opacity=".75">
+            <circle cx="286" cy="222" r="1.6"/><circle cx="188" cy="256" r="2"/><circle cx="308" cy="168" r="1.5"/>
+            <circle cx="38" cy="237" r="1.7"/><circle cx="96" cy="277" r="1.1"/><circle cx="478" cy="266" r="1"/>
+            <circle cx="395" cy="232" r="1.5"/><circle cx="511" cy="206" r="1.6"/><circle cx="639" cy="249" r="1.2"/>
+          </g>
+        </g>
+        <g id="leg">
+          <path d="M284 729h44l-6 171h-27zM318 826l239 -111h55L318 854Z" fill="#050c1e"/>
+          <path d="M284 730h16l7 170h-12z" fill="#17345d"/>
+          <path d="M328 835l232 -103" stroke="#19355e" stroke-width="6"/>
+          <path d="M284 734h43v40h-43z" fill="#091222"/>
+          <path d="M294 768h32" stroke="#9ddc35" stroke-width="4"/>
+        </g>
+      </defs>
+      <rect x="-480" fill="url(#roof)"/>
+      <use xlink:href="#side"/>
+      <use xlink:href="#side" transform="translate(1440 0) scale(-1 1)"/>
+      <ellipse cx="720" cy="733" rx="658" ry="225" fill="url(#floorShadow)"/>
+      <use xlink:href="#leg"/><use xlink:href="#leg" transform="translate(1440 0) scale(-1 1)"/>
+      <path d="M216 707h1008v37H216z" fill="url(#lip)"/>
+      <path d="M217 713h1006" stroke="#468dd4" stroke-width="2"/>
+      <path d="M231 725h72m834 0h72" stroke="#b4f63e" stroke-width="5"/>
+      <use xlink:href="#mark" transform="translate(720 727) scale(.56)" fill="#ceddf9"/>
+      <path d="M478 330H962L1224 710H216Z" fill="url(#table)"/>
+      <path d="M478 330H962L1224 710H216Z" fill="url(#shine)"/>
+      <path d="M480 332H960L1218 707H222Z" fill="none" stroke="#ebfcff" stroke-width="6"/>
+      <path d="M719 331h2l1.5 376h-5z" fill="#e3faff"/>
+      <path d="M391 454H1049L1066 480H374Z" fill="url(#netShade)"/>
+    </svg>
+    <svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <linearGradient id="red" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="#ff8e78"/><stop offset=".3" stop-color="#ff423f"/>
+          <stop offset=".76" stop-color="#dd142f"/><stop offset="1" stop-color="#8e1227"/>
+        </linearGradient>
+        <linearGradient id="black" x2=".6" y2="1">
+          <stop stop-color="#415474"/><stop offset="1" stop-color="#080f25"/>
+        </linearGradient>
+        <linearGradient id="wood">
+          <stop stop-color="#84462f"/><stop offset=".25" stop-color="#ffdc9f"/>
+          <stop offset=".7" stop-color="#f0ab63"/><stop offset="1" stop-color="#ad6134"/>
+        </linearGradient>
+        <radialGradient id="gold" cx=".32" cy=".24" r=".77">
+          <stop stop-color="white"/><stop offset=".23" stop-color="#fff79b"/>
+          <stop offset=".68" stop-color="#ffd12e"/><stop offset="1" stop-color="#ff891b"/>
+        </radialGradient>
+        <radialGradient id="shade">
+          <stop stop-color="#001032" stop-opacity=".8"/><stop offset="1" stop-color="#001238" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="mesh" patternUnits="userSpaceOnUse" width="6" height="6">
+          <path d="M0 0H6V6" stroke="#071833" fill="none" stroke-width="2.4"/>
+        </pattern>
+        <pattern id="rubber" patternUnits="userSpaceOnUse" width="4" height="4">
+          <circle cx="2" cy="2" r=".94" fill="#320e1d" opacity=".23"/>
+        </pattern>
+        <path id="blade" d="M-27 79C-65 61-82 30-82-11C-82-60-51-93 0-93S82-60 82-11C82 30 65 61 27 79Z"/>
+        <g id="bat">
+          <path d="M-30 62L-15 99L-23 189Q0 200 23 189L15 99L30 62Z" fill="url(#wood)" stroke="#401f20" stroke-width="4"/>
+          <path d="M-15 89L-9 109L-16 186H15L8 109L15 89Z" fill="#16223c"/>
+          <path d="M-2 93L-6 186H-2L1 93Z" fill="#647389"/>
+          <path d="M-10 164H10M-11 171H11" stroke="#baf546" stroke-width="4"/>
+          <use href="#blade" transform="translate(7 6)" fill="#111932" stroke="#0a1429" stroke-width="6"/>
+          <use href="#blade" transform="translate(4 3)" fill="#edb271" stroke="#ffda99" stroke-width="4"/>
+          <use href="#blade" stroke="#270f1d" stroke-width="3"/>
+          <use href="#blade" fill="url(#rubber)"/>
+          <path d="M-78-17Q-72-83-5-89" fill="none" stroke="white" stroke-opacity=".48" stroke-width="3"/>
+          <path d="M-14 58h7l-5 10h-7zm10 0h7l-5 10h-7zm10 0h7L8 68H1z" fill="#fff" opacity=".85"/>
+        </g>
+        <linearGradient id="skin" x2=".15" y2="1">
+          <stop stop-color="#ffda9c"/><stop offset=".64" stop-color="#ffab69"/><stop offset="1" stop-color="#d96b46"/>
+        </linearGradient>
+        <linearGradient id="hair" x2=".35" y2="1">
+          <stop stop-color="#405071"/><stop offset=".52" stop-color="#1a2340"/><stop offset="1" stop-color="#090f26"/>
+        </linearGradient>
+        <linearGradient id="kit" x2=".6" y2="1">
+          <stop stop-color="white" stop-opacity=".5"/><stop offset=".44" stop-color="white" stop-opacity="0"/>
+          <stop offset="1" stop-color="#052142" stop-opacity=".4"/>
+        </linearGradient>
+        <path id="jersey" d="M-39-25Q-75-23-85 3L-65 62L-78 139Q0 165 74 139L65 68L83 1Q72-22 35-25Z"/>
+        <g id="uniform">
+          <path d="M-78 214L-137 345M72 209L139 340" stroke="#07142b" stroke-width="71"/>
+          <path d="M-78 214L-137 345M72 209L139 340" stroke="url(#skin)" stroke-width="61"/>
+          <path d="M-97 246L-118 318M54 236L97 320" stroke="#b35c43" stroke-width="13"/>
+          <path d="M-74 130L-115 235L-29 257L1 193L35 252L119 225L72 129Z" fill="url(#black)" stroke="#07132b" stroke-width="6"/>
+          <path d="M-64 153L-92 228M67 154L92 221" fill="none" stroke="currentColor" stroke-width="9"/>
+          <path d="M-72 139Q-34 174 46 154L4 183L-43 174Z" fill="#07132b"/>
+          <use href="#jersey" fill="currentColor" stroke="#07132b" stroke-width="6"/>
+          <use href="#jersey" fill="url(#kit)"/>
+          <path d="M-84 2L-52-17L-33-18L-69 16M83 2L51-17L33-18L68 16M-72 30L-44 110L-61 99L-61 143L-77 138L-66 67M73 30L48 101L61 90L59 141L74 138L65 67" fill="#102342"/>
+          <path d="M-70 125L-20 141L-56 120L-28 122L-60 110M65 120L29 135L57 130L62 141" fill="#081d3a" opacity=".26"/>
+          <path d="M-38-22Q-1 34 38-22Z" fill="#122542" stroke="#122542" stroke-width="8"/>
+          <path d="M-26-56L-25-18Q-1 8 25-18L26-56Z" fill="url(#skin)" stroke="#422231" stroke-width="4"/>
+          <path d="M-25-50H25V-27Q0-10-25-29Z" fill="#b85336"/>
+        </g>
+        <g id="headband">
+          <path d="M-65-93Q-129-98-134-65L-106-74L-119-49Q-99-55-67-82" fill="currentColor" stroke="#0e1935" stroke-width="5"/>
+          <path d="M-74-97Q-1-115 74-97L73-78Q-2-93-74-76Z" fill="currentColor" stroke="#0e1935" stroke-width="4"/>
+          <path d="M-72-93Q0-111 72-93" fill="none" stroke="white" stroke-opacity=".67" stroke-width="4"/>
+        </g>
+        <g id="backHead">
+          <path d="M-56-85Q-89-99-73-63Q-69-54-53-55M54-82Q86-102 75-66Q70-54 52-55" fill="url(#skin)" stroke="#351f31" stroke-width="5"/>
+          <path d="M-59-69Q-77-85-69-118L-86-134L-54-132Q-58-151-45-168L-28-150Q-11-174 22-179L13-160Q48-167 68-146L53-145Q83-132 81-108L70-112Q75-88 59-58L45-40L38-49L24-31L14-41L-1-30L-19-43L-30-34L-37-48L-55-43Z" fill="url(#hair)" stroke="#080f27" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M-63-121L-44-119L-45-141L-25-128L6-157L-2-135L31-146L18-126L-12-118L-7-127L-28-115Z" fill="#617096" opacity=".57"/>
+          <path d="M-53-68L-35-54L-41-72L-7-51L-14-67L16-51L49-69L29-71L53-87L-60-79Z" fill="#0c1530"/>
+          <use href="#headband"/>
+          <path d="M-64-98Q-43-111-47-83L-51-69L-66-73Z" fill="currentColor" stroke="#10203b" stroke-width="4"/>
+        </g>
+        <g id="frontHead">
+          <path d="M-65-92Q-96-101-78-62L-62-59Q-55-22 0-19Q55-22 62-59L78-62Q96-101 65-92L53-142H-53Z" fill="url(#skin)" stroke="#291b2d" stroke-width="6"/>
+          <path d="M-64-65L-76-112L-96-128L-64-134L-75-158L-39-152Q-20-171 12-176L4-160L48-172L42-157L80-149L68-139L87-131L64-69L55-100L31-120L6-101L-11-117L-47-111Z" fill="url(#hair)" stroke="#0a1327" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M-62-140L-30-144L-9-157L-13-144L31-158L21-141L55-139L2-131L5-139L-21-133Z" fill="#4e6592"/>
+          <use href="#headband" transform="translate(0 -22)"/>
+          <path d="M-51-91L-17-80M51-91L17-80" fill="none" stroke="#281830" stroke-width="8" stroke-linecap="round"/>
+          <g fill="#15142a">
+            <ellipse cx="-32" cy="-65" rx="8" ry="14"/><ellipse cx="32" cy="-65" rx="8" ry="14"/>
+          </g>
+          <g fill="white"><circle cx="-34" cy="-70" r="3"/><circle cx="30" cy="-70" r="3"/></g>
+          <path d="M-11-40Q0-34 12-42" fill="none" stroke="#752d2c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-54-54h10M44-54h10" stroke="#f28551" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g id="grip">
+          <path d="M-19 110Q-42 109-38 134L-30 159Q-25 177 1 171L23 163Q37 155 28 134L16 117Z" fill="url(#skin)" stroke="#522837" stroke-width="5"/>
+          <path d="M30 129L5 135M32 143L8 148M29 156L9 161" stroke="#ac533b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-30 137Q-34 115-21 111L9 112Q23 116 12 127L-9 131" fill="#ffca84" stroke="#823d34" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g id="palm">
+          <path d="M-30 12Q-38-10-25-24Q-20-26-13-10L27-13Q37-13 36-4L32 1Q32 9 25 10Q16 22 1 22L-20 20Z" fill="url(#skin)" stroke="#522837" stroke-width="4"/>
+          <path d="M30-4L10 4M23 5L10 10" stroke="#ba6044" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <clipPath id="behindTable"><path d="M0 0H1440V330H0Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#behindTable)">
+        <g id="cpuBody" color="#36cdff">
+          <g id="cpuTorso">
+            <use href="#uniform"/>
+            <use href="#mark" transform="translate(26 26) scale(.47)" fill="#102344"/>
+            <path d="M-43 32L5 79L51 39" stroke="#102344" stroke-width="14" fill="none"/>
+            <use id="cpuHead" href="#frontHead"/>
+          </g>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#091631" stroke-width="47">
+            <path id="cpuFree"/>
+            <use href="#cpuFree" stroke="#f49960" stroke-width="38"/>
+            <use href="#cpuFree" stroke="#ffcc8a" stroke-width="14" transform="translate(0 -8)"/>
+            <g stroke-width="57"><path id="cpuFreeSleeve"/></g>
+            <use href="#cpuFreeSleeve" stroke="currentColor" stroke-width="49"/>
+            <path id="cpuFreeBand" stroke-linecap="butt"/>
+            <use href="#cpuFreeBand" stroke="currentColor" stroke-width="45" stroke-dasharray="5 55"/>
+          </g>
+          <use id="cpuPalm" href="#palm"/>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#091631" stroke-width="47">
+            <path id="cpuArm"/>
+            <use href="#cpuArm" stroke="#f49960" stroke-width="38"/>
+            <use href="#cpuArm" stroke="#ffcc8a" stroke-width="14" transform="translate(0 -8)"/>
+            <g stroke-width="57"><path id="cpuArmSleeve"/></g>
+            <use href="#cpuArmSleeve" stroke="currentColor" stroke-width="49"/>
+            <path id="cpuArmBand" stroke-linecap="butt"/>
+            <use href="#cpuArmBand" stroke="currentColor" stroke-width="45" stroke-dasharray="5 55"/>
+          </g>
+          <g id="cpu" fill="url(#black)"><use href="#bat"/><use href="#grip"/></g>
+        </g>
+      </g>
+      <ellipse id="shadow" rx="35" ry="12" fill="url(#shade)"/>
+      <g id="net">
+        <path d="M356 398H1084V454H356Z" fill="#082654" opacity=".3"/>
+        <path d="M356 398H1084V454H356Z" fill="url(#mesh)"/>
+        <path d="M355 396Q720 400 1085 396" fill="none" stroke="white" stroke-width="6"/>
+        <path d="M355 454H1085" stroke="#0a1e3b" stroke-width="3"/>
+        <path d="M396 463H355V390M1044 463H1085V390" fill="none" stroke="#081a34" stroke-width="15"/>
+        <path d="M354 394v52M1084 394v52" stroke="#366293" stroke-width="4"/>
+        <path d="M347 391h16M1077 391h16" stroke="#bcf948" stroke-width="6"/>
+      </g>
+      <g id="playerBody" color="#bdff41">
+        <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#091631" stroke-width="47">
+          <path id="playerFree"/>
+          <use href="#playerFree" stroke="#f49960" stroke-width="38"/>
+          <use href="#playerFree" stroke="#ffcc8a" stroke-width="14" transform="translate(0 -8)"/>
+          <g stroke-width="57"><path id="playerFreeSleeve"/></g>
+          <use href="#playerFreeSleeve" stroke="currentColor" stroke-width="49"/>
+          <path id="playerFreeBand" stroke-linecap="butt"/>
+          <use href="#playerFreeBand" stroke="currentColor" stroke-width="45" stroke-dasharray="5 55"/>
+        </g>
+        <use id="playerPalm" href="#palm"/>
+        <g id="playerTorso">
+          <use href="#uniform"/>
+          <path d="M-39 49L-21 32H-8V99H-26V54L-39 63ZM1 49L19 32H32V99H14V54L1 63Z" fill="#0a1d39"/>
+          <use href="#mark" transform="translate(-1 18) scale(.31)" fill="#13284a"/>
+          <use id="playerHead" href="#backHead"/>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#091631" stroke-width="47">
+          <path id="playerArm"/>
+          <use href="#playerArm" stroke="#f49960" stroke-width="38"/>
+          <use href="#playerArm" stroke="#ffcc8a" stroke-width="14" transform="translate(0 -8)"/>
+          <g stroke-width="57"><path id="playerArmSleeve"/></g>
+          <use href="#playerArmSleeve" stroke="currentColor" stroke-width="49"/>
+          <path id="playerArmBand" stroke-linecap="butt"/>
+          <use href="#playerArmBand" stroke="currentColor" stroke-width="45" stroke-dasharray="5 55"/>
+        </g>
+        <g id="player" fill="url(#red)"><use href="#bat"/><use href="#grip"/></g>
+      </g>
+      <g id="ball">
+        <circle r="21" fill="url(#gold)" stroke="#ffed9e" stroke-width="1.4"/>
+        <ellipse cx="-6" cy="-10" rx="5" ry="3" fill="white" opacity=".8" transform="rotate(-25 -6 -10)"/>
+      </g>
+    </svg>
+    <section id="prompt" aria-live="polite">
+      <strong id="message"></strong>
+      <button id="action"><svg viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" fill="currentColor" stroke-linejoin="round"/></svg><span>Giao bóng</span><kbd>Space</kbd></button>
+    </section>
+  </main>
+  <header>
+    <h1><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M2 17H18M0 24H16M6 31H22" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="20" r="16" fill="currentColor"/><path d="M23 18Q25 11 33 11" fill="none" stroke="#13263a" stroke-width="3" stroke-linecap="round"/></svg>RALLY<b>11</b></h1>
+    <div id="scoreboard">
+      <div class="scores" aria-live="polite">
+        <span id="you">Bạn</span><strong id="home">0</strong>
+        <i></i>
+        <strong id="away">0</strong><span id="bot">Máy</span>
+      </div>
+      <div class="format">Đánh đơn <em></em> 11 điểm</div>
+    </div>
+    <nav aria-label="Tùy chọn trận đấu">
+      <button id="audio" title="Âm thanh" aria-label="Âm thanh" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M11 4L5 9H2V15H5L11 20Z"/><path id="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/><path id="muted" d="M16 9L22 15M16 15L22 9"/></svg>
+      </button>
+      <button id="pause" title="Tạm dừng (Esc)" aria-label="Tạm dừng" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></svg>
+      </button>
+      <button id="reset" aria-label="Chơi lại" title="Chơi lại">
+        <svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 16M4 4V10H10"/></svg>
+      </button>
+    </nav>
+  </header>
+  <footer>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6V10"/></svg>hoặc <kbd>A</kbd><kbd>D</kbd> Di chuyển</span>
+    <span>Tự đỡ khi đúng vị trí</span>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M5 11H12V2Q5 2 5 11" fill="currentColor"/></svg>hoặc <kbd>Space</kbd> Đập bóng</span>
+  </footer>
+</body>
+</html>
